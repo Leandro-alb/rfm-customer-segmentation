@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.stats import zscore
-from sklearn.cluster import KMeans
+from sklearn.cluster import AgglomerativeClustering
 from sklearn.preprocessing import StandardScaler
 
 
@@ -61,7 +61,7 @@ def cluster_segments(rfm: pd.DataFrame, n_clusters: int = 4) -> pd.DataFrame:
     clustered = rfm.copy()
     transformed = np.log1p(clustered[["Recency", "Frequency", "Monetary"]])
     scaled = StandardScaler().fit_transform(transformed)
-    model = KMeans(n_clusters=n_clusters, random_state=42, n_init=20)
+    model = AgglomerativeClustering(n_clusters=n_clusters)
     clustered["Cluster"] = model.fit_predict(scaled)
 
     summary = (
